@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Certificate Viewer – Pabok Technologies</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- LOGIN SCREEN -->
+  <div class="screen" id="loginScreen">
+    <div class="login-card">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="14" stroke="white" stroke-width="2"/>
+            <path d="M10 16 Q16 8 22 16 Q16 24 10 16Z" fill="white" opacity="0.8"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">Pabok Technologies</div>
+          <div class="brand-tagline">We make you shine</div>
+        </div>
+      </div>
+      <h1 class="login-title">Certificate Portal</h1>
+      <p class="login-sub">Enter your credentials to access your internship certificate.</p>
+      <div class="form-group">
+        <label for="internId">Intern ID</label>
+        <input type="text" id="internId" placeholder="e.g. 120260009" />
+      </div>
+      <div class="form-group">
+        <label for="regNo">Register Number</label>
+        <input type="text" id="regNo" placeholder="e.g. 30124U50011" />
+      </div>
+      <div class="error-msg" id="loginError">Invalid credentials. Please try again.</div>
+      <button class="btn-primary" onclick="handleLogin()">View Certificate</button>
+    </div>
+  </div>
+
+  <!-- CERTIFICATE SCREEN -->
+  <div class="screen hidden" id="certScreen">
+    <div class="cert-wrapper">
+
+      <div class="congrats-banner">
+        🎉 Congratulations, <span id="studentName">Tamizharasan S</span>!
+      </div>
+
+      <div class="timer-bar" id="timerBar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Access ends in: <span id="timerDisplay">02:00</span>
+      </div>
+
+      <div class="cert-card" id="certCard">
+        <div class="cert-topbar"></div>
+        <div class="cert-body">
+
+          <div class="cert-brand">
+            <div class="cert-logo-icon">
+              <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="16" cy="16" r="14" stroke="#1a3a6b" stroke-width="2"/>
+                <path d="M10 16 Q16 8 22 16 Q16 24 10 16Z" fill="#1a3a6b" opacity="0.8"/>
+              </svg>
+            </div>
+            <div>
+              <div class="cert-company">Pabok Technologies</div>
+              <div class="cert-company-sub">We make you shine</div>
+            </div>
+          </div>
+
+          <div class="cert-title">PROFESSIONAL<br>INTERNSHIP COMPLETION</div>
+
+          <p class="cert-text">
+            This is to certify that <strong>Mr. Tamizharasan S</strong>, student of <strong>Adhiparasakthi College of Arts and Science, Ranipet District</strong>, pursuing <strong>B.Sc (Artificial Intelligence)</strong>, with Register Number <strong>30124U50037</strong>, has successfully completed the <strong>One Month Internship</strong> in Frontend Development.
+          </p>
+
+          <p class="cert-text">
+            Successfully completed a Web Designing Internship, gaining practical experience in designing responsive websites, creating engaging user interfaces, and applying frontend development technologies to build professional web applications. This internship enhanced my technical, creative, and problem-solving skills in web development..<br><br>
+            We appreciate the dedication and performance shown during the internship period.
+          </p>
+
+          <div class="cert-details">
+            <div><span>Intern Id :</span> 120260021</div>
+            <div><span>Internship Period:</span> 05.05.2026 – 04.06.2026</div>
+            <div><span>Date of Issue:</span> 06.06.2026</div>
+          </div>
+
+          <div class="cert-footer-row">
+            <div class="cert-sig">
+              <div class="sig-line">~~~~~</div>
+              <div>Chief Executive Officer</div>
+            </div>
+            <div class="cert-qr-note">* Only credentials with a QR code are considered valid.</div>
+          </div>
+
+        </div>
+        <div class="cert-bottombar"></div>
+      </div>
+
+      <!-- EXPIRED OVERLAY -->
+      <div class="expired-box hidden" id="expiredBox">
+        <div class="expired-icon">⏰</div>
+        <div class="expired-title">Access Expired</div>
+        <div class="expired-sub">Your session has ended. Please log in again to view your certificate.</div>
+        <button class="btn-secondary" onclick="resetToLogin()">Back to Login</button>
+      </div>
+
+      <button class="btn-logout" id="logoutBtn" onclick="handleLogout()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+        Logout &amp; Exit
+      </button>
+
+    </div>
+  </div>
+
+  <script src="zaa.js"></script>
+</body>
+</html>
